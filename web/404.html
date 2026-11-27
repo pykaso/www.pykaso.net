@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>404 – Page Not Found · Lukáš Gergel (pykaso)</title>
+        <meta name="description" content="This page does not exist. It was probably rejected in App Review.">
+        <meta name="robots" content="noindex">
+        <!-- Absolute URLs: this page is also shown for unknown subdomains,
+             where relative assets would 404 as well. -->
+        <link rel="icon" href="https://pykaso.net/favicon.ico" sizes="any">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://pykaso.net/favicon-32.png">
+        <link rel="apple-touch-icon" href="https://pykaso.net/apple-touch-icon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://pykaso.net/css/style.css?v=6" rel="stylesheet">
+        <style>
+            .avatar--lost {
+                transform: rotate(-12deg);
+                filter: grayscale(0.35);
+                animation: wobble 4s ease-in-out infinite;
+            }
+            @keyframes wobble {
+                0%, 100% { transform: rotate(-12deg); }
+                50%      { transform: rotate(8deg); }
+            }
+            .big-404 {
+                font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+                font-weight: 700;
+                font-size: 96px;
+                line-height: 1;
+                text-align: center;
+                color: #FFFFFF;
+                text-shadow: 0 4px 24px rgba(0, 60, 140, 0.25);
+            }
+            .lost-path {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 13px;
+                background: rgba(255, 255, 255, 0.18);
+                border-radius: 6px;
+                padding: 1px 6px;
+                word-break: break-all;
+            }
+            .cards-grid--single {
+                grid-template-columns: minmax(0, 1fr);
+                max-width: 480px;
+            }
+            .card-desc--wrap {
+                white-space: normal;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .avatar--lost { animation: none; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page">
+            <main class="container">
+                <header class="profile">
+                    <img src="https://pykaso.net/assets/avatar.jpg" alt="Lukáš Gergel, looking slightly lost" class="avatar avatar--lost" width="153" height="153">
+                    <div class="row">
+                        <h1 class="big-404">404</h1>
+                        <p class="role" style="margin-top: 0.5em;">page not found</p>
+                    </div>
+                    <p class="intro">I looked everywhere for <span class="lost-path" id="lost-path">this page</span>: in every Home Screen widget, between the pages of every scanned PDF, on the Roamee map and deep inside Axiom of Echoes. Nothing. Not even an echo.</p>
+                </header>
+
+                <section class="row work-section" aria-labelledby="review-heading">
+                    <h2 id="review-heading" class="section-title">Message from App Review</h2>
+                    <div class="cards-grid cards-grid--single">
+                        <div class="card" role="note">
+                            <span class="thumb thumb--mono" aria-hidden="true">!</span>
+                            <span class="card-body">
+                                <span class="card-name">Guideline 4.0.4 – Page Not Found</span>
+                                <span class="card-desc card-desc--wrap">We were unable to locate this page during review. Please make sure it exists, or at least pretend more convincingly.</span>
+                            </span>
+                            <span class="plat-pill">Rejected</span>
+                        </div>
+                        <a href="https://pykaso.net/" class="card">
+                            <img class="thumb" src="https://pykaso.net/favicon-192.png" alt="" width="48" height="48">
+                            <span class="card-body">
+                                <span class="card-name">Take me home</span>
+                                <span class="card-desc card-desc--wrap">The home page passed review on the first try. Allegedly.</span>
+                            </span>
+                            <span class="plat-pill">Approved</span>
+                        </a>
+                    </div>
+                </section>
+            </main>
+            <footer class="site-footer"><p>© 2026 Lukáš Gergel · pykaso · Error 404, works on my machine</p></footer>
+        </div>
+        <script>
+            (function () {
+                var el = document.getElementById('lost-path');
+                var path = window.location.host + window.location.pathname;
+                if (el && path) { el.textContent = path; }
+            })();
+        </script>
+    </body>
+</html>
